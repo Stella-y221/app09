@@ -7,6 +7,7 @@ import Home from "./pages/Home/Home";
 import Products from "./pages/Products/Products";
 import Erro404 from "./pages/Erro404/Erro404";
 import Services from "./services/services";
+import { TestProvider } from "./Contexts/TestProvider";
 
 function App() {
   const [loading, setLoading] = useState(true);
@@ -28,7 +29,7 @@ function App() {
   }, []);
 
   return (
-    <>
+    <TestProvider>
       <Header title="Context" navigationLinks={menu} loading={loading} />
       <Routes>
         <Route path="/" element={<Home />} />
@@ -37,7 +38,7 @@ function App() {
       </Routes>
 
       <Footer />
-    </>
+    </TestProvider>
   );
 }
 

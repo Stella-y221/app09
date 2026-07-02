@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { ClipLoader } from "react-spinners";
+import { useTest } from "../../hooks/useTest";
 
 export default function Header({
   title = "My Site",
@@ -7,6 +8,8 @@ export default function Header({
   socialMediaButtons = "socialMediaButtons",
   loading = false,
 }) {
+  const { theme, changeTheme } = useTest();
+
   return (
     <header className="flex justify-between items-center p-5 border-b border-slate-300 dark:border-slate-700">
       <h2 className="text-xl font-bold tracking-tight">
@@ -35,7 +38,10 @@ export default function Header({
           </ul>
         )}
       </nav>
-      <div>{socialMediaButtons}</div>
+      {/* <div>{socialMediaButtons}</div> */}
+      <button onClick={changeTheme} className="px-3 py-1 rounded-md">
+        {theme === "claro" ? "🌙" : "☀️"}
+      </button>
     </header>
   );
 }
